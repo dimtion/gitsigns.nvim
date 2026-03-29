@@ -434,6 +434,10 @@ M.attach = throttle_async({ hash = 1 }, function(cbuf, ctx, aucmd)
   if config.current_line_blame then
     require('gitsigns.current_line_blame').update(cbuf)
   end
+
+  if require('gitsigns.heatmap').enabled then
+    require('gitsigns.heatmap').update(cbuf)
+  end
 end)
 
 --- Detach Gitsigns from all buffers it is attached to.

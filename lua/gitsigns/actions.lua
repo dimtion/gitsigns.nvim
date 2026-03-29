@@ -181,6 +181,15 @@ function M.toggle_current_line_blame(value)
   return config.current_line_blame
 end
 
+--- Toggle the heatmap in the sign column.
+---
+--- @param value boolean|nil Value to set toggle. If `nil`
+---     the toggle value is inverted.
+--- @return boolean : Current value
+function M.toggle_heatmap(value)
+  return require('gitsigns.heatmap').toggle(value)
+end
+
 --- @deprecated Use [[gitsigns.preview_hunk_inline()]]
 --- Toggle [[gitsigns-config-show_deleted]]
 ---

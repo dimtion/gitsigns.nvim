@@ -460,6 +460,10 @@ M.update = throttle_async({ hash = 1, schedule = true }, function(bufnr)
       Status.update(bufnr, summary)
     end
   end)
+
+  if require('gitsigns.heatmap').enabled then
+    require('gitsigns.heatmap').update(bufnr)
+  end
 end)
 
 M.update_sync_debounced = debounce_trailing({
@@ -480,6 +484,7 @@ function M.detach(bufnr, keep_signs)
     if signs_staged then
       signs_staged:remove(bufnr)
     end
+    require('gitsigns.heatmap').clear(bufnr)
     redraw_statuscol(bufnr)
   end
 end

@@ -530,6 +530,16 @@ toggle_deleted({value})                            *gitsigns.toggle_deleted()*
     Returns: ~
         (`boolean`): Current value of |gitsigns-config-show_deleted|
 
+toggle_heatmap({value})                            *gitsigns.toggle_heatmap()*
+    Toggle the heatmap in the sign column.
+
+    Parameters: ~
+        {value} (`boolean?`): Value to set toggle. If `nil`
+                the toggle value is inverted.
+
+    Returns: ~
+        (`boolean`): Current value
+
 toggle_current_line_blame({value})      *gitsigns.toggle_current_line_blame()*
     Toggle |gitsigns-config-current_line_blame|
 
